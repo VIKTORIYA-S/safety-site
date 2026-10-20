@@ -105,14 +105,18 @@ async function handleLogout() {
 
     const q = query(collection(db, "materials"), ...constraints);
     const snapshot = await getDocs(q);
-    setMaterials(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })));
+    let list = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+    if (sectionInfo.hasSubpages && subpage === "teachers") {
+      list = list.filter((m) => m.folder === folder);
+    }
+    setMaterials(list);
     setLoadingList(false);
   }
 
   useEffect(() => {
     fetchMaterials();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [section, subpage]);
+  }, [section, subpage, folder]);
 
   async function handleDelete(id) {
     if (!window.confirm("Видалити цей матеріал? Дію не можна скасувати.")) {
@@ -286,6 +290,9 @@ async function handleLogout() {
         Матеріали розділу «{sectionInfo.label}
         {sectionInfo.hasSubpages
           ? ` → ${SUBPAGES.find((s) => s.value === subpage)?.label}`
+          : ""}
+        {sectionInfo.hasSubpages && subpage === "teachers"
+          ? ` → ${TEACHER_FOLDERS.find((f) => f.value === folder)?.label}`
           : ""}
         »
       </h3>

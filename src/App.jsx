@@ -10,6 +10,7 @@ import TeacherFolders from "./pages/TeacherFolders";
 import AdminUpload from "./pages/AdminUpload";
 import AdminGate from "./components/AdminGate";
 import Footer from "./components/Footer";
+import Home from "./pages/Home";
 
 
 const sections = [
@@ -27,7 +28,7 @@ function App() {
       <Nav sections={sections} />
 
       <Routes>
-        <Route path="/" element={<h2>Вітаю! Оберіть розділ у меню</h2>} />
+        <Route path="/" element={<Home />} />
         <Route path="/normative" element={<Normative />} />
         <Route path="/civil" element={<Civil />} />
         <Route path="/admin" element={<AdminGate> <AdminUpload /></AdminGate>}/>
