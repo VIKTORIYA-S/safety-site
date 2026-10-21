@@ -1,27 +1,27 @@
 // src/data/sectionCards.js
-import fireTeachers from "../assets/images/fire-teachers.png";
-import fireParents from "../assets/images/fire-parents.png";
-import fireKids from "../assets/images/fire-kids.png";
+import fireTeachers from "../assets/images/fire-teachers.webp";
+import fireParents from "../assets/images/fire-parents.webp";
+import fireKids from "../assets/images/fire-kids.webp";
 
-import mineTeachers from "../assets/images/mine-teachers.png";
-import mineParents from "../assets/images/mine-parents.png";
-import mineKids from "../assets/images/mine-kids.png";
+import mineTeachers from "../assets/images/mine-teachers.webp";
+import mineParents from "../assets/images/mine-parents.webp";
+import mineKids from "../assets/images/mine-kids.webp";
 
-import roadTeachers from "../assets/images/road-teachers.png";
-import roadParents from "../assets/images/road-parents.png";
-import roadKids from "../assets/images/road-kids.png";
+import roadTeachers from "../assets/images/road-teachers.webp";
+import roadParents from "../assets/images/road-parents.webp";
+import roadKids from "../assets/images/road-kids.webp";
 
-import personalTeachers from "../assets/images/personal-teachers.png";
-import personalParents from "../assets/images/personal-parents.png";
-import personalKids from "../assets/images/personal-kids.png";
+import personalTeachers from "../assets/images/personal-teachers.webp";
+import personalParents from "../assets/images/personal-parents.webp";
+import personalKids from "../assets/images/personal-kids.webp";
 
-import medicalTeachers from "../assets/images/medical-teachers.png";
-import medicalParents from "../assets/images/medical-parents.png";
-import medicalKids from "../assets/images/medical-kids.png";
+import medicalTeachers from "../assets/images/medical-teachers.webp";
+import medicalParents from "../assets/images/medical-parents.webp";
+import medicalKids from "../assets/images/medical-kids.webp";
 
-import psychologyTeachers from "../assets/images/psychology-teachers.png";
-import psychologyParents from "../assets/images/psychology-parents.png";
-import psychologyKids from "../assets/images/psychology-kids.png";
+import psychologyTeachers from "../assets/images/psychology-teachers.webp";
+import psychologyParents from "../assets/images/psychology-parents.webp";
+import psychologyKids from "../assets/images/psychology-kids.webp";
 
 // ...так же для остальных разделов
 

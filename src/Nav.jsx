@@ -1,7 +1,7 @@
 // src/Nav.jsx
 import { useState, useEffect  } from "react";
 import { NavLink, Link } from "react-router-dom";
-import logoImg from "./assets/images/logo.png";
+import logoImg from "./assets/images/logo.webp";
 import SectionNavItem from "./components/SectionNavItem";
 
 function Nav({ sections }) {
