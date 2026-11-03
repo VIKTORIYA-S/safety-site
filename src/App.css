@@ -133,7 +133,7 @@ p {
     top: 0;
     left: 0;
     right: 0;
-    background: radial-gradient(circle, rgba(7, 110, 7, 1) 0%, rgba(42, 181, 100, 1) 50%, rgba(9, 224, 9, 1) 100%);
+    background: radial-gradient(circle, rgb(10, 83, 10) 0%, rgb(33, 127, 72) 50%, rgb(4, 137, 4) 100%);
     border-bottom: 2px solid #d3bb03;
     z-index: 100;
 }
@@ -240,7 +240,6 @@ p {
     border: 1px solid yellow;
     background-color: #e6e147;
     background-image: url(assets/images/document.avif);
-    /* background-image: url(assets/images/document.png); */
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -292,7 +291,6 @@ p {
     content: "";
     position: fixed;
     inset: 0;
-    /* заменяет top:0; left:0; right:0; bottom:0; */
     background-image: url("./assets/images/parents.avif");
     background-size: cover;
     background-position: center;
@@ -308,6 +306,11 @@ p {
     color: #d20303;
     padding-top: 15px;
     font-size: 48px;
+    text-shadow:
+        0px 1px 0px #ccc,
+        0px 2px 0px #c9c9c9,
+        0px 3px 0px #bbb,
+        0px 8px 12px rgba(0, 0, 0, 0.45);
 }
 
 .parents__list {
@@ -404,12 +407,12 @@ p {
     margin-top: auto;
     justify-content: center;
     background: rgba(0, 0, 0, 0.35);
-    background: radial-gradient(circle, rgba(7, 110, 7, 1) 0%, rgba(42, 181, 100, 1) 50%, rgba(9, 224, 9, 1) 100%);
+    background: radial-gradient(circle, rgba(7, 110, 7, 1) 0%, rgba(42, 181, 100, 1) 50%, rgb(7, 167, 7) 100%);
 }
 
 .footer__admin {
     color: #fcf303;
-    font-size: 14px;
+    font-size: 16px;
     text-decoration: none;
     opacity: 0.8;
     transition: opacity 0.3s;
@@ -826,6 +829,9 @@ option {
 .home {
     flex: 1;
     padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .home__title {
@@ -839,5 +845,17 @@ option {
         0px 1px 0px #ccc,
         0px 2px 0px #c9c9c9,
         0px 3px 0px #bbb,
+        0px 8px 12px rgba(0, 0, 0, 0.45);
+}
+
+.home__subtitle {
+    margin-top: 40px;
+    font-size: clamp(24px, 3vw, 46px);
+    font-weight: 500;
+    color: #ffe101;
+    text-shadow:
+        0px 1px 0px #828080,
+        0px 2px 0px #777575,
+        0px 3px 0px #464646,
         0px 8px 12px rgba(0, 0, 0, 0.45);
 }

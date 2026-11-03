@@ -29,3 +29,6 @@ serviceAccountKey.json
 # Секреты
 .env
 .env.*
+
+# Firebase Hosting cache
+.firebase/
