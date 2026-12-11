@@ -3,6 +3,7 @@ import {
   collection,
   addDoc,
   deleteDoc,
+  updateDoc,
   doc,
   query,
   where,
@@ -91,6 +92,10 @@ async function handleLogout() {
   const [materials, setMaterials] = useState([]);
   const [loadingList, setLoadingList] = useState(true);
   const [deletingId, setDeletingId] = useState(null);
+  const [editingId, setEditingId] = useState(null);
+  const [editText, setEditText] = useState("");
+  const [editLink, setEditLink] = useState("");
+  const [savingId, setSavingId] = useState(null);
 
   const sectionInfo = SECTIONS.find((s) => s.value === section);
   const typeInfo = FILE_TYPES.find((t) => t.value === fileType);
@@ -131,6 +136,40 @@ async function handleLogout() {
       alert("Помилка видалення: " + err.message);
     } finally {
       setDeletingId(null);
+    }
+  }
+
+  function startEdit(m) {
+    setEditingId(m.id);
+    setEditText(m.text || "");
+    setEditLink(m.linkUrl || "");
+  }
+
+  function cancelEdit() {
+    setEditingId(null);
+  }
+
+  async function handleSave(m) {
+    if (m.fileType === "link" && !editLink.trim()) {
+      alert("Вкажіть посилання");
+      return;
+    }
+    setSavingId(m.id);
+    try {
+      const changes = { text: editText.trim() };
+      if (m.fileType === "link") {
+        changes.linkUrl = editLink.trim();
+      }
+      await updateDoc(doc(db, "materials", m.id), changes);
+      setMaterials((prev) =>
+        prev.map((item) => (item.id === m.id ? { ...item, ...changes } : item))
+      );
+      setEditingId(null);
+    } catch (err) {
+      console.error(err);
+      alert("Помилка збереження: " + err.message);
+    } finally {
+      setSavingId(null);
     }
   }
 
@@ -303,18 +342,64 @@ async function handleLogout() {
         <p>Матеріалів поки немає.</p>
       ) : (
         <ul className="admin-materials-list">
-          {materials.map((m) => (
-            <li key={m.id} className="admin-materials-item">
-              <span>{TYPE_ICONS[m.fileType] || "📁"}</span>
-              <span>{m.text || "(без підпису)"}</span>
-              <button
-                onClick={() => handleDelete(m.id)}
-                disabled={deletingId === m.id}
-              >
-                {deletingId === m.id ? "Видалення..." : "Видалити"}
-              </button>
-            </li>
-          ))}
+          {materials.map((m) =>
+            editingId === m.id ? (
+              <li key={m.id} className="admin-materials-item">
+                <div className="admin-edit">
+                  <label>
+                    Підпис:
+                    <input
+                      type="text"
+                      value={editText}
+                      onChange={(e) => setEditText(e.target.value)}
+                      autoFocus
+                    />
+                  </label>
+                  {m.fileType === "link" && (
+                    <label>
+                      Посилання:
+                      <input
+                        type="url"
+                        value={editLink}
+                        onChange={(e) => setEditLink(e.target.value)}
+                      />
+                    </label>
+                  )}
+                  <div className="admin-edit__buttons">
+                    <button
+                      type="button"
+                      onClick={() => handleSave(m)}
+                      disabled={savingId === m.id}
+                    >
+                      {savingId === m.id ? "Збереження..." : "Зберегти"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={cancelEdit}
+                      disabled={savingId === m.id}
+                    >
+                      Скасувати
+                    </button>
+                  </div>
+                </div>
+              </li>
+            ) : (
+              <li key={m.id} className="admin-materials-item">
+                <span>{TYPE_ICONS[m.fileType] || "📁"}</span>
+                <span>{m.text || "(без підпису)"}</span>
+                <button type="button" onClick={() => startEdit(m)}>
+                  Редагувати
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(m.id)}
+                  disabled={deletingId === m.id}
+                >
+                  {deletingId === m.id ? "Видалення..." : "Видалити"}
+                </button>
+              </li>
+            )
+          )}
         </ul>
       )}
     </div>

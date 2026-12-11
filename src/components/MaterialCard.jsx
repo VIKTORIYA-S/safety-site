@@ -7,10 +7,16 @@ function getHref(item) {
   return item.fileType === "link" ? item.linkUrl : item.fileUrl;
 }
 
+// Просим у Cloudinary лёгкую версию картинки (формат, качество, ширина до 800 px)
+function optimize(url) {
+  if (!url || !url.includes("/image/upload/")) return url;
+  return url.replace("/image/upload/", "/image/upload/f_auto,q_auto,c_limit,w_800/");
+}
+
 // Какая картинка стоит на карточке
 function getImage(item) {
-  if (item.thumbnailUrl) return item.thumbnailUrl;
-  if (item.fileType === "image") return item.fileUrl;
+  if (item.thumbnailUrl) return optimize(item.thumbnailUrl);
+  if (item.fileType === "image") return optimize(item.fileUrl);
   if (item.fileType === "video") return getVideoThumbnail(item.fileUrl);
   if (item.fileType === "link") return getLinkThumbnail(item) || defaultImg;
   return defaultImg; // PDF и всё остальное
