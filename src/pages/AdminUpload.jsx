@@ -39,10 +39,10 @@ const SUBPAGES = [
 ];
 
 const FILE_TYPES = [
-  { value: "image", label: "Картинка", needsFile: true },
-  { value: "pdf", label: "PDF-документ", needsFile: true },
+  { value: "link", label: "Посилання на матеріал (з обкладинкою)", needsFile: false },
+  { value: "image", label: "Картинка (файл)", needsFile: true },
+  { value: "pdf", label: "PDF-документ (файл)", needsFile: true },
   { value: "video", label: "Відео (файл)", needsFile: true },
-  { value: "link", label: "Посилання (YouTube / зовнішній сайт)", needsFile: false },
 ];
 
 const TYPE_ICONS = {
@@ -96,6 +96,7 @@ async function handleLogout() {
   const [editText, setEditText] = useState("");
   const [editLink, setEditLink] = useState("");
   const [savingId, setSavingId] = useState(null);
+  const [editCover, setEditCover] = useState(null);
 
   const sectionInfo = SECTIONS.find((s) => s.value === section);
   const typeInfo = FILE_TYPES.find((t) => t.value === fileType);
@@ -143,6 +144,7 @@ async function handleLogout() {
     setEditingId(m.id);
     setEditText(m.text || "");
     setEditLink(m.linkUrl || "");
+    setEditCover(null);
   }
 
   function cancelEdit() {
@@ -160,6 +162,9 @@ async function handleLogout() {
       if (m.fileType === "link") {
         changes.linkUrl = editLink.trim();
       }
+      if (editCover) {
+        changes.thumbnailUrl = await uploadToCloudinary(editCover);
+      }
       await updateDoc(doc(db, "materials", m.id), changes);
       setMaterials((prev) =>
         prev.map((item) => (item.id === m.id ? { ...item, ...changes } : item))
@@ -176,6 +181,19 @@ async function handleLogout() {
   async function handleSubmit(e) {
     e.preventDefault();
     setMessage("");
+
+    // Для разделов с подстраницами обложка желательна: напомним, если её нет
+    if (
+      sectionInfo.hasSubpages &&
+      fileType === "link" &&
+      !coverFile &&
+      !window.confirm(
+        "Обкладинку не вибрано. На картці буде стандартна картинка. Додати матеріал без обкладинки?"
+      )
+    ) {
+      return;
+    }
+
     setUploading(true);
 
     try {
@@ -197,9 +215,8 @@ async function handleLogout() {
         if (!file) throw new Error("Оберіть файл для завантаження");
         docData.fileUrl = await uploadToCloudinary(file);
       } else {
-        if (!linkUrl) throw new Error("Вкажіть посилання");
-        docData.linkUrl = linkUrl;
-        // if (thumbnailUrl) docData.thumbnailUrl = thumbnailUrl;
+        if (!linkUrl.trim()) throw new Error("Вкажіть посилання");
+        docData.linkUrl = linkUrl.trim();
       }
       if (coverFile) {
         docData.thumbnailUrl = await uploadToCloudinary(coverFile);
@@ -210,7 +227,6 @@ async function handleLogout() {
       setFile(null);
       setCoverFile(null);
       setLinkUrl("");
-      // setThumbnailUrl("");
       setText("");
       e.target.reset();
 
@@ -281,7 +297,7 @@ async function handleLogout() {
               Посилання:
               <input
                 type="url"
-                placeholder="https://www.youtube.com/..."
+                placeholder="https://drive.google.com/..."
                 value={linkUrl}
                 onChange={(e) => setLinkUrl(e.target.value)}
               />
@@ -299,7 +315,7 @@ async function handleLogout() {
         )}
   {fileType !== "image" && sectionInfo.hasSubpages && (
   <label>
-    Обкладинка (картинка 16:9, необовʼязково):
+    Обкладинка: картинка для картки матеріалу (16:9)
     <input
       type="file"
       accept="image/*"
@@ -362,6 +378,19 @@ async function handleLogout() {
                         type="url"
                         value={editLink}
                         onChange={(e) => setEditLink(e.target.value)}
+                      />
+                    </label>
+                  )}
+                  {sectionInfo.hasSubpages && m.fileType !== "image" && (
+                    <label>
+                      Обкладинка:{" "}
+                      {m.thumbnailUrl
+                        ? "є (оберіть файл, щоб замінити)"
+                        : "немає (оберіть файл, щоб додати)"}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => setEditCover(e.target.files[0] || null)}
                       />
                     </label>
                   )}
