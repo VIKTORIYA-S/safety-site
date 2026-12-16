@@ -1,7 +1,6 @@
 // src/components/MaterialCard.jsx
 import { getVideoThumbnail, getLinkThumbnail } from "../utils/materialHelpers";
-import defaultImg from "../assets/images/document.png";
-
+import defaultImg from "../assets/images/document.avif";
 // Куда ведёт карточка: ссылки открывают linkUrl, остальное fileUrl
 function getHref(item) {
   return item.fileType === "link" ? item.linkUrl : item.fileUrl;

@@ -1,4 +1,4 @@
-import homeBg from "../assets/images/2.jpg";
+import homeBg from "../assets/images/1.jpg";
 
 function Home() {
   return (

@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
 import { TEACHER_FOLDERS } from "../data/teacherFolders";
-import folderImg from "../assets/images/folder-blue.png";
-// import folderImg from "../assets/images/folder-orange.png";
-// import folderImg from "../assets/images/folder.png";
+import folderImg from "../assets/images/folder.webp";
 
 
 function TeacherFolders({ section }) {
